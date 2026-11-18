@@ -241,10 +241,7 @@ button {
   transition-duration: 0.1s;
 }
 
-.dock-icon.about    { background: linear-gradient(160deg, #64d2ff, #0a6cff); }
-.dock-icon.projects { background: linear-gradient(160deg, #bf5af2, #5e5ce6); }
-.dock-icon.contact  { background: linear-gradient(160deg, #5ee67a, #1fae47); }
-.dock-icon.resume   { background: linear-gradient(160deg, #ffc043, #ff8a00); }
+.dock-icon { background: linear-gradient(160deg, #bf5af2, #5e5ce6); }
 
 .dock-label {
   font-size: 0.7rem;
