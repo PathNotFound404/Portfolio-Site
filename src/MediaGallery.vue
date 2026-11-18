@@ -120,7 +120,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKeydown))
 .gallery {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 12px;
   min-height: 0;
   min-width: 0;
   height: 100%;
@@ -131,8 +131,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKeydown))
   flex: 1;
   min-height: 0;
   background: #000;
-  border: 1px solid #2a2a2a;
-  border-radius: 8px;
+  border-radius: 18px;
   overflow: hidden;
   display: flex;
   align-items: center;
@@ -151,31 +150,45 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKeydown))
   position: absolute;
   top: 50%;
   transform: translateY(-50%);
-  width: 38px;
-  height: 38px;
+  width: 36px;
+  height: 36px;
   border-radius: 50%;
-  border: 1px solid #444;
-  background: rgba(7, 7, 7, 0.7);
-  color: #fff;
+  border: none;
+  background: rgba(44, 44, 46, 0.7);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  backdrop-filter: blur(20px) saturate(180%);
+  color: var(--label);
+  font-size: 14px;
   cursor: pointer;
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: background 0.15s;
+  opacity: 0.85;
+  transition: background-color 0.15s ease, opacity 0.15s ease, transform 0.2s var(--ease-spring);
 }
 
-.arrow:hover { background: rgba(255, 255, 255, 0.15); }
-.arrow-prev { left: 10px; }
-.arrow-next { right: 10px; }
+.arrow:hover {
+  background: rgba(72, 72, 74, 0.85);
+  opacity: 1;
+}
+
+.arrow:active { transform: translateY(-50%) scale(0.9); }
+.arrow-prev { left: 12px; }
+.arrow-next { right: 12px; }
 
 .counter {
   position: absolute;
-  bottom: 10px;
-  right: 10px;
-  font-size: 13px;
-  color: #ccc;
-  background: rgba(7, 7, 7, 0.7);
-  padding: 3px 9px;
+  bottom: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 0.78rem;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  color: var(--label);
+  background: rgba(44, 44, 46, 0.7);
+  -webkit-backdrop-filter: blur(20px);
+  backdrop-filter: blur(20px);
+  padding: 4px 10px;
   border-radius: 999px;
   pointer-events: none;
 }
@@ -185,6 +198,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKeydown))
   gap: 8px;
   overflow-x: auto;
   flex-shrink: 0;
+  padding: 4px;
   scrollbar-width: none;
 }
 
@@ -196,20 +210,20 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKeydown))
   width: 84px;
   height: 56px;
   padding: 0;
-  background: #1a1a1a;
-  border: 1px solid #2a2a2a;
-  border-radius: 6px;
+  background: var(--surface-2);
+  border: none;
+  border-radius: 10px;
   overflow: hidden;
   cursor: pointer;
-  opacity: 0.6;
-  transition: opacity 0.15s, border-color 0.15s;
+  opacity: 0.5;
+  transition: opacity 0.15s ease, box-shadow 0.15s ease;
 }
 
-.thumb:hover { opacity: 1; }
+.thumb:hover { opacity: 0.85; }
 
 .thumb.active {
   opacity: 1;
-  border-color: #fff;
+  box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--blue);
 }
 
 .thumb img {

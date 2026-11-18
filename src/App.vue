@@ -1,41 +1,47 @@
-
-
 <template>
+  <div class="aurora" aria-hidden="true"></div>
   <StarField />
 
-  <div class="name">
-    <h1>Cody Pinkston</h1>
-    <h4>Full Stack Developer</h4>
-    <div class="brand-icons">
-      <div class="icon-wrapper">  
-        <a href="Pinkston_Resume.pdf" target="_blank"><i class="fa-solid fa-file-lines"></i></a>
-        <span class="icon-text">Resume</span>
-      </div>
-      <div class="icon-wrapper">
-        <a href="https://github.com/PathNotFound404" target="_blank"><i class="fa-brands fa-github"></i></a>
-        <span class="icon-text">Git Hub</span>
-      </div>
-      <div class="icon-wrapper">
-        <a href="https://www.linkedin.com/in/cody-pinkston/" target="_blank"><i class="fa-brands fa-linkedin"></i></a>
-        <span class="icon-text">LinkedIn</span>
-      </div>
-      <div class="icon-wrapper">
-        <a href="mailto:c.pinkston2004@gmail.com"><i class="fa-solid fa-envelope"></i></a>
-        <span class="icon-text">Email</span>
-      </div> 
+  <main class="hero">
+    <p class="eyebrow">Full Stack Developer</p>
+    <h1 class="hero-title">Cody Pinkston</h1>
+    <p class="hero-sub">Endlessly curious. I build things to understand how they work, from GPU kernels to full-stack web apps.</p>
+
+    <div class="socials">
+      <a class="social" href="https://github.com/PathNotFound404" target="_blank" rel="noopener noreferrer" aria-label="GitHub" data-label="GitHub">
+        <i class="fa-brands fa-github"></i>
+      </a>
+      <a class="social" href="https://www.linkedin.com/in/cody-pinkston/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" data-label="LinkedIn">
+        <i class="fa-brands fa-linkedin-in"></i>
+      </a>
+      <a class="social" href="mailto:c.pinkston2004@gmail.com" aria-label="Email" data-label="Email">
+        <i class="fa-solid fa-envelope"></i>
+      </a>
     </div>
-    
-    <div class="buttons">
-      <button @click="aboutOpen.open()">About</button>
-      <button @click="projectsOpen.open()">Projects</button>
-      <button @click="contactOpen.open()">Contact</button>
-    </div>
-  </div>
+  </main>
+
+  <nav class="dock" aria-label="Sections">
+    <button class="dock-item" @click="aboutOpen.open()">
+      <span class="dock-icon about"><i class="fa-solid fa-user"></i></span>
+      <span class="dock-label">About</span>
+    </button>
+    <button class="dock-item" @click="projectsOpen.open()">
+      <span class="dock-icon projects"><i class="fa-solid fa-layer-group"></i></span>
+      <span class="dock-label">Projects</span>
+    </button>
+    <button class="dock-item" @click="contactOpen.open()">
+      <span class="dock-icon contact"><i class="fa-solid fa-message"></i></span>
+      <span class="dock-label">Contact</span>
+    </button>
+    <a class="dock-item" href="Pinkston_Resume.pdf" target="_blank" rel="noopener">
+      <span class="dock-icon resume"><i class="fa-solid fa-file-lines"></i></span>
+      <span class="dock-label">Resume</span>
+    </a>
+  </nav>
 
   <AboutPannel ref="aboutOpen" />
   <ProjectsPannel ref="projectsOpen" />
   <ContactPannel ref="contactOpen" />
-
 </template>
 
 <script setup>
@@ -48,7 +54,4 @@ import ContactPannel from './ContactPannel.vue'
 const aboutOpen = ref(null)
 const projectsOpen = ref(null)
 const contactOpen = ref(null)
-
 </script>
-
-<style scoped></style>

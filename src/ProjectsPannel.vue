@@ -1,9 +1,6 @@
 <template>
-    <Panel v-model="isOpen">
+    <Panel v-model="isOpen" title="Projects">
         <div class="content">
-            <h2>Projects</h2>
-
-
             <div class="projects-list">
                 <ProjectCard
                     v-for="project in projects"
@@ -137,27 +134,15 @@ const projects = [
 </script>
 
 <style scoped>
-
-h2 {
-    color: #fff;
-}
-
 .content {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    width: 100%;
-    height: 100%;
-    max-width: 1200px;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding-top: 8px;
 }
 
 .projects-list {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
-    gap: 18px;
-    margin-top: 18px;
-    width: 100%;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr));
+    gap: 16px;
 }
-
-
 </style>

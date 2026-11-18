@@ -1,125 +1,180 @@
 <template>
-	<Panel v-model="isOpen">
-		<div class="wrapper">
-			<h1>Get In Touch</h1>
-			<p class="intro">
-				Greetings! I am always interested in new opportunities and open for collaboration.
-				Feel free to reach out if you'd like to work together or just want to say hello!
-			</p>
+  <Panel v-model="isOpen" title="Get in Touch">
+    <div class="content">
+      <p class="intro">
+        Greetings! I am always interested in new opportunities and open for collaboration.
+        Feel free to reach out if you'd like to work together or just want to say hello!
+      </p>
 
-			<div class="links">
-				<a class="contact-link" href="mailto:c.pinkston2004@gmail.com">
-					<i class="fa-solid fa-envelope"></i>
-					<span>c.pinkston2004@gmail.com</span>
-				</a>
-
-				<a class="contact-link" href="https://www.linkedin.com/in/cody-pinkston/" target="_blank" rel="noreferrer">
-					<i class="fa-brands fa-linkedin"></i>
-					<span>linkedin.com/in/cody-pinkston</span>
-				</a>
-
-				<a class="contact-link" href="https://github.com/PathNotFound404" target="_blank" rel="noreferrer">
-					<i class="fa-brands fa-github"></i>
-					<span>github.com/PathNotFound404</span>
-				</a>
-			</div>
-		</div>
-	</Panel>
+      <ul class="group">
+        <li v-for="link in links" :key="link.label">
+          <a class="row" :href="link.href" :target="link.external ? '_blank' : null" :rel="link.external ? 'noopener noreferrer' : null">
+            <span class="row-icon" :style="{ background: link.color }"><i :class="link.icon"></i></span>
+            <span class="row-text">
+              <span class="row-label">{{ link.label }}</span>
+              <span class="row-value">{{ link.value }}</span>
+            </span>
+            <i class="fa-solid fa-chevron-right chevron"></i>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </Panel>
 </template>
 
 <script setup>
-	import Panel from './pannel.vue'
-	import { ref } from 'vue'
+import Panel from './pannel.vue'
+import { ref } from 'vue'
 
-	const isOpen = ref(false)
+const isOpen = ref(false)
 
-	defineExpose({ open: () => isOpen.value = true })
+const links = [
+  {
+    label: 'Email',
+    value: 'c.pinkston2004@gmail.com',
+    href: 'mailto:c.pinkston2004@gmail.com',
+    icon: 'fa-solid fa-envelope',
+    color: 'linear-gradient(160deg, #64d2ff, #0a6cff)'
+  },
+  {
+    label: 'LinkedIn',
+    value: 'linkedin.com/in/cody-pinkston',
+    href: 'https://www.linkedin.com/in/cody-pinkston/',
+    icon: 'fa-brands fa-linkedin-in',
+    color: 'linear-gradient(160deg, #2f8fe0, #0a66c2)',
+    external: true
+  },
+  {
+    label: 'GitHub',
+    value: 'github.com/PathNotFound404',
+    href: 'https://github.com/PathNotFound404',
+    icon: 'fa-brands fa-github',
+    color: 'linear-gradient(160deg, #48484a, #1c1c1e)',
+    external: true
+  },
+  {
+    label: 'Resume',
+    value: 'View PDF',
+    href: 'Pinkston_Resume.pdf',
+    icon: 'fa-solid fa-file-lines',
+    color: 'linear-gradient(160deg, #ffc043, #ff8a00)',
+    external: true
+  }
+]
+
+defineExpose({ open: () => isOpen.value = true })
 </script>
 
 <style scoped>
-.wrapper {
-	width: 100%;
-	height: 100%;
-	display: flex;
-	flex-direction: column;
-	align-items: center;
-	justify-content: flex-start;
-	padding: 10px 0 0;
-	text-align: center;
-}
-
-h1 {
-	color: #fff;
-	margin: 0;
-	padding-top: 0;
-	font-family: "Segoe UI", "Roboto", sans-serif;
-	font-size: clamp(2rem, 3.8vw, 3.2rem);
-	font-weight: 300;
+.content {
+  max-width: 640px;
+  margin: 0 auto;
+  padding-top: 8px;
 }
 
 .intro {
-	color: rgba(255, 255, 255, 1);
-	margin: 18px 0 0;
-	max-width: 820px;
-	font-size: 1.2rem;
-	line-height: 1.55;
+  margin: 0 0 24px;
+  font-size: 1.08rem;
+  line-height: 1.55;
+  color: var(--label-2);
 }
 
-.links {
-	width: 100%;
-	display: grid;
-	justify-items: center;
-	gap: 12px;
-	margin-top: 26px;
+/* iOS Settings-style inset grouped list */
+.group {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-radius: 16px;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.06);
 }
 
-.contact-link {
-	display: flex;
-	align-items: center;
-	gap: 10px;
-	padding: 4px 8px;
-	text-decoration: none;
-	color: #fff;
-	font-size: 1rem;
-	font-weight: 600;
-	width: fit-content;
-	transition: color 0.2s ease;
+.row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 16px;
+  color: var(--label);
+  text-decoration: none;
+  transition: background-color 0.15s ease;
 }
 
-.contact-link:hover {
-	color: #b8b8b8;
-	text-decoration: none;
+.row:hover {
+  background: rgba(255, 255, 255, 0.05);
 }
 
-.contact-link i {
-	font-size: 1.8rem;
-	width: 30px;
-	text-align: center;
-	flex-shrink: 0;
+.row:active {
+  background: rgba(255, 255, 255, 0.1);
 }
 
-.contact-link span {
-	word-break: break-word;
+.row:focus-visible {
+  outline-offset: -2px;
 }
 
-@media (max-width: 900px) {
-	.wrapper {
-		padding: 6px 0 0;
-	}
+.row-icon {
+  flex-shrink: 0;
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-size: 1rem;
+}
 
-	.intro {
-		max-width: 100%;
-		font-size: 1rem;
-		line-height: 1.5;
-	}
+.row-text {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  align-self: stretch;
+  position: relative;
+}
 
-	.links {
-		gap: 10px;
-		margin-top: 22px;
-	}
+/* hairline separator inset past the icon */
+li + li .row-text::before {
+  content: '';
+  position: absolute;
+  top: -12px;
+  left: 0;
+  right: -46px;
+  height: 1px;
+  background: var(--separator);
+  transform: scaleY(0.5);
+}
 
-	.contact-link {
-		font-size: 0.96rem;
-	}
+.row-label {
+  font-size: 1.02rem;
+  font-weight: 500;
+}
+
+.row-value {
+  font-size: 0.95rem;
+  color: var(--label-2);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.chevron {
+  font-size: 0.8rem;
+  color: var(--label-3);
+}
+
+@media (max-width: 560px) {
+  .row-text {
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 1px;
+  }
+
+  .row-value {
+    max-width: 100%;
+    font-size: 0.88rem;
+  }
 }
 </style>

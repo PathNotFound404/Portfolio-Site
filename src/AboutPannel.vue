@@ -1,113 +1,97 @@
 <template>
-    <Panel v-model="isOpen">
-        <div class="wrapper">
-            <h1>About Me</h1>
-            <div class="content">
-                <div class="row">
-                  <div class="pic-wrapper">
-                    <div class="pic-frame" :class="{ loaded: loaded.corvette }" style="--ratio: 7353 / 4904">
-                      <img src="@/assets/Pinkston_Corvette.jpeg" alt="Profile Picture" class="profile-pic" @load="loaded.corvette = true" />
-                    </div>
-                  </div>
-                    <div class="about-text">
-                      <p>
-                        I am someone who is endlessly curious. I have always been drawn to taking things apart,
-                        figuring out how they work, and putting them back together (hopefully).
-                        That drive is at the heart of my passion for working on cars. The 1985 Chevy Corvette you see pictured is a testament to that,
-                        I personally handled everything from diagnostics to repairs, stopping just short of a full engine pull.
-                      </p>
-                  </div>
-                </div>
-                <div class="row mobile-row">
-                  <div class="about-text">
-                    <p>
-                      That same curiosity doesn't stay in the garage. It carries directly into my passion for software engineering, where the puzzle just looks different.
-                      I love digging into how applications are built from the ground up, understanding the systems, the logic, and the decisions that make everything click together.
-                      Whether I'm designing a clean user interface or architecting a backend, I'm drawn to the full picture.
-                      The projects you'll find here reflect that each one is something I built to solve a real problem, sharpen a skill,
-                      or simply explore an idea I couldn't stop thinking about.
-                      At the end of the day, I'm driven by the same instinct whether I'm under a hood or behind a keyboard to understand, to build,
-                      and to leave things better than I found them.
-                    </p>
-                  </div>
-                  <div class="pic-wrapper">
-                    <div class="pic-frame" :class="{ loaded: loaded.headshot }" style="--ratio: 4931 / 6903">
-                      <img src="@/assets/Pinkston_Headshot.jpeg" alt="Profile Headshot" class="profile-pic" @load="loaded.headshot = true" />
-                    </div>
-                  </div>
-                </div>
-            </div>
+  <Panel v-model="isOpen" title="About Me">
+    <div class="content">
+      <section class="row">
+        <div class="pic-frame" :class="{ loaded: loaded.corvette }" style="--ratio: 7353 / 4904">
+          <img src="@/assets/Pinkston_Corvette.jpeg" alt="Cody's 1985 Chevy Corvette" class="profile-pic" @load="loaded.corvette = true" />
         </div>
-    </Panel>
+        <div class="card">
+          <p class="kicker">In the garage</p>
+          <p>
+            I am someone who is endlessly curious. I have always been drawn to taking things apart,
+            figuring out how they work, and putting them back together (hopefully).
+            That drive is at the heart of my passion for working on cars. The 1985 Chevy Corvette you see pictured is a testament to that,
+            I personally handled everything from diagnostics to repairs, stopping just short of a full engine pull.
+          </p>
+        </div>
+      </section>
+
+      <section class="row reverse">
+        <div class="pic-frame" :class="{ loaded: loaded.headshot }" style="--ratio: 4931 / 6903">
+          <img src="@/assets/Pinkston_Headshot.jpeg" alt="Headshot of Cody Pinkston" class="profile-pic" @load="loaded.headshot = true" />
+        </div>
+        <div class="card">
+          <p class="kicker">Behind the keyboard</p>
+          <p>
+            That same curiosity doesn't stay in the garage. It carries directly into my passion for software engineering, where the puzzle just looks different.
+            I love digging into how applications are built from the ground up, understanding the systems, the logic, and the decisions that make everything click together.
+            Whether I'm designing a clean user interface or architecting a backend, I'm drawn to the full picture.
+          </p>
+          <p>
+            The projects you'll find here reflect that each one is something I built to solve a real problem, sharpen a skill,
+            or simply explore an idea I couldn't stop thinking about.
+            At the end of the day, I'm driven by the same instinct whether I'm under a hood or behind a keyboard to understand, to build,
+            and to leave things better than I found them.
+          </p>
+        </div>
+      </section>
+    </div>
+  </Panel>
 </template>
 
 <script setup>
-    import Panel from './pannel.vue'
-    import { ref, reactive } from 'vue'
+import Panel from './pannel.vue'
+import { ref, reactive } from 'vue'
 
-    const  isOpen = ref(false);
-    // Tracks when each photo finishes loading so the gray placeholder can fade out
-    const loaded = reactive({ corvette: false, headshot: false });
+const isOpen = ref(false)
+// Tracks when each photo finishes loading so the placeholder can fade out
+const loaded = reactive({ corvette: false, headshot: false })
 
-    defineExpose({ open: () => isOpen.value = true })
-
+defineExpose({ open: () => isOpen.value = true })
 </script>
 
 <style scoped>
-
-h1 {
-    color: #fff;
-    margin: 0;
-    text-align: center;
-    font-family: "Segoe UI","Roboto", sans-serif;
-}
-
-.wrapper {
-    width: 100%;
-    height: auto;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: flex-start;
-    align-self: stretch;
-    gap: 20px;
-}
-
 .content {
-    width: 100%;
-    max-width: 1400px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 36px;
-}
-
-.row{
-    display: flex;
-    flex-direction: row;
-    align-items: center;
-    justify-content: center;
-    gap: 36px;
-    width: 100%;
-}
-
-.pic-wrapper {
-  flex-basis: 48%;
-  flex-shrink: 0;
+  max-width: 1100px;
+  margin: 0 auto;
   display: flex;
-  justify-content: center;
+  flex-direction: column;
+  gap: 28px;
+  padding-top: 8px;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: 28px;
   align-items: center;
 }
 
-/* Gray placeholder sized to the photo's aspect ratio so space is reserved before it loads */
+.row.reverse {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.75fr);
+}
+
+.row.reverse .pic-frame {
+  order: 2;
+}
+
+/* Placeholder sized to the photo's aspect ratio so space is reserved before it loads */
 .pic-frame {
   aspect-ratio: var(--ratio);
-  width: min(100%, calc(60vh * var(--ratio)));
-  border-radius: 12px;
+  width: 100%;
+  max-height: 62vh;
+  justify-self: center;
+  border-radius: 24px;
   overflow: hidden;
-  background-color: #3a3a3a;
+  background-color: var(--surface-2);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
   transition: background-color 0.6s ease;
+}
+
+.row.reverse .pic-frame {
+  width: auto;
+  height: min(62vh, 560px);
+  max-width: 100%;
 }
 
 .pic-frame.loaded {
@@ -127,38 +111,51 @@ h1 {
   opacity: 1;
 }
 
-.about-text {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-    max-width: 560px;
-    align-self: center;
-    flex: 1;
+.card {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 24px;
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.kicker {
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--blue);
 }
 
 p {
-    color: #fff;
-    margin: 0;
-    font-size: 1.2rem;
+  margin: 0;
+  font-size: 1.08rem;
+  line-height: 1.6;
+  color: var(--label);
 }
 
 @media (max-width: 900px) {
-  .row {
-    flex-direction: column;
-    align-items: center;
+  .row,
+  .row.reverse {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
   }
 
-  .mobile-row{
-    flex-direction: column-reverse;
+  .row.reverse .pic-frame {
+    order: 0;
+    height: auto;
+    width: min(100%, calc(58vh * var(--ratio)));
   }
 
-  .pic-frame {
-    width: min(92vw, calc(58vh * var(--ratio)));
+  .card {
+    padding: 20px;
+    border-radius: 20px;
   }
 
-  .about-text {
-    max-width: 88vw;
+  p {
+    font-size: 1rem;
   }
 }
-
 </style>

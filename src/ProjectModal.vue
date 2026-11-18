@@ -21,19 +21,22 @@
             <MediaGallery v-if="hasMedia" :items="project.media" />
 
             <section class="details">
-              <h2 :id="titleId">{{ project.name }}</h2>
-              <div class="tags">
-                <span v-for="tag in project.tags" :key="tag" class="tag">{{ tag }}</span>
+              <div class="head">
+                <div class="app-icon" :style="iconStyle" aria-hidden="true">{{ initials }}</div>
+                <h2 :id="titleId">{{ project.name }}</h2>
               </div>
-              <p>{{ project.description }}</p>
               <div class="links">
-                <a :href="linkHref" target="_blank" rel="noopener noreferrer" class="project-link">
+                <a :href="linkHref" target="_blank" rel="noopener noreferrer" class="capsule filled">
                   <i :class="linkIconClass"></i> {{ linkLabel }}
                 </a>
-                <a v-if="download" :href="download.href" target="_blank" rel="noopener noreferrer" class="project-link">
+                <a v-if="download" :href="download.href" target="_blank" rel="noopener noreferrer" class="capsule">
                   <i :class="download.iconClass"></i> {{ download.label }}
                 </a>
               </div>
+              <div class="tags">
+                <span v-for="tag in project.tags" :key="tag" class="pill">{{ tag }}</span>
+              </div>
+              <p>{{ project.description }}</p>
             </section>
           </div>
         </div>
@@ -46,6 +49,7 @@
 import { ref, computed, onMounted, onBeforeUnmount } from 'vue'
 import MediaGallery from './MediaGallery.vue'
 import { useProjectLink } from './useProjectLink.js'
+import { projectInitials, projectIconStyle } from './projectIcon.js'
 
 const props = defineProps({
   project: { type: Object, required: true },
@@ -56,10 +60,14 @@ const emit = defineEmits(['close'])
 
 const DURATION = 380
 const EASE = 'cubic-bezier(0.32, 0.72, 0, 1)'
+const CARD_RADIUS = 24
+const DIALOG_RADIUS = 28
 
 const titleId = `project-modal-title-${props.project.id}`
 const hasMedia = computed(() => props.project.media?.length > 0)
 const { linkHref, linkLabel, linkIconClass, download } = useProjectLink(() => props.project)
+const initials = computed(() => projectInitials(props.project))
+const iconStyle = computed(() => projectIconStyle(props.project))
 
 const backdropRef = ref(null)
 const dialogRef = ref(null)
@@ -121,7 +129,7 @@ function open() {
     return
   }
 
-  animate(dialogRef.value, [frame(from, 10), frame(target.value, 12)])
+  animate(dialogRef.value, [frame(from, CARD_RADIUS), frame(target.value, DIALOG_RADIUS)])
   animate(innerRef.value, [{ opacity: 0 }, { opacity: 1 }], {
     duration: DURATION * 0.5,
     delay: DURATION * 0.45,
@@ -148,7 +156,7 @@ async function close() {
   if (!to || prefersReducedMotion()) {
     running.push(animate(dialogRef.value, [{ opacity: 1 }, { opacity: 0 }], { duration: 150, easing: 'ease-in', fill: 'forwards' }))
   } else {
-    running.push(animate(dialogRef.value, [frame(current, 12), frame(to, 10)], { fill: 'forwards' }))
+    running.push(animate(dialogRef.value, [frame(current, DIALOG_RADIUS), frame(to, CARD_RADIUS)], { fill: 'forwards' }))
     running.push(animate(innerRef.value, [{ opacity: 1 }, { opacity: 0 }], {
       duration: DURATION * 0.3,
       easing: 'ease-in',
@@ -221,7 +229,9 @@ onBeforeUnmount(() => {
 .backdrop {
   position: fixed;
   inset: 0;
-  background: rgba(0, 0, 0, 0.75);
+  background: rgba(0, 0, 0, 0.6);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
   z-index: 102;
   overscroll-behavior: contain;
 }
@@ -229,13 +239,13 @@ onBeforeUnmount(() => {
 .dialog {
   position: fixed;
   z-index: 103;
-  background: #1a1a1a;
-  border: 1px solid #444;
-  border-radius: 12px;
+  background: var(--surface);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 28px;
   overflow: hidden;
-  box-sizing: border-box;
   outline: none;
   overscroll-behavior: contain;
+  box-shadow: 0 40px 100px rgba(0, 0, 0, 0.6);
 }
 
 .inner {
@@ -245,32 +255,40 @@ onBeforeUnmount(() => {
 
 .close-btn {
   position: absolute;
-  top: 12px;
-  right: 12px;
+  top: 16px;
+  right: 16px;
   z-index: 2;
-  width: 36px;
-  height: 36px;
+  width: 32px;
+  height: 32px;
   display: flex;
   align-items: center;
   justify-content: center;
   border-radius: 50%;
-  border: 1px solid #444;
-  background: rgba(7, 7, 7, 0.7);
-  color: #fff;
-  font-size: 18px;
+  border: none;
+  background: rgba(58, 58, 60, 0.75);
+  color: var(--label-2);
+  font-size: 15px;
   cursor: pointer;
-  transition: background 0.15s;
+  -webkit-backdrop-filter: blur(20px);
+  backdrop-filter: blur(20px);
+  transition: background-color 0.15s ease, transform 0.2s var(--ease-spring);
 }
 
-.close-btn:hover { background: rgba(255, 255, 255, 0.15); }
+.close-btn:hover {
+  background: rgba(72, 72, 74, 0.9);
+  color: var(--label);
+}
+
+.close-btn:active {
+  transform: scale(0.9);
+}
 
 .content {
   height: 100%;
-  box-sizing: border-box;
   padding: 24px;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: 24px;
+  gap: 28px;
   overscroll-behavior: contain;
 }
 
@@ -281,18 +299,27 @@ onBeforeUnmount(() => {
 .details {
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 18px;
   min-height: 0;
   overflow-y: auto;
-  padding-right: 4px;
+  padding: 4px 4px 0 0;
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding-right: 40px;
 }
 
 h2 {
-  font-size: 26px;
-  font-weight: 500;
-  color: #fff;
   margin: 0;
-  padding-right: 44px;
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  color: var(--label);
 }
 
 .tags {
@@ -301,47 +328,25 @@ h2 {
   gap: 6px;
 }
 
-.tag {
-  font-size: 13px;
-  background: #2a2a2a;
-  color: #888;
-  padding: 4px 9px;
-  border-radius: 999px;
-  border: 1px solid #333;
-}
-
 p {
-  font-size: 16px;
-  color: #999;
-  line-height: 1.7;
   margin: 0;
+  font-size: 1rem;
+  line-height: 1.65;
+  color: var(--label-2);
 }
 
 .links {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px 18px;
+  gap: 8px;
 }
-
-.project-link {
-  display: inline-flex;
-  align-items: center;
-  align-self: flex-start;
-  gap: 6px;
-  font-size: 15px;
-  color: #999;
-  text-decoration: none;
-  transition: color 0.15s;
-}
-
-.project-link:hover { color: #fff; }
 
 @media (max-width: 900px) {
   .content,
   .content.has-media {
     display: flex;
     flex-direction: column;
-    gap: 18px;
+    gap: 20px;
     padding: 16px;
     overflow-y: auto;
   }
@@ -351,6 +356,6 @@ p {
     flex-shrink: 0;
   }
 
-  h2 { font-size: 22px; }
+  h2 { font-size: 1.35rem; }
 }
 </style>

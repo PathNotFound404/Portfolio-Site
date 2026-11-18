@@ -10,17 +10,22 @@
     @keydown.enter.self.prevent="select"
     @keydown.space.self.prevent="select"
   >
-    <h3>{{ project.name }}</h3>
-    <div class="tags">
-      <span v-for="tag in project.tags" :key="tag" class="tag">{{ tag }}</span>
+    <div class="card-head">
+      <div class="app-icon" :style="iconStyle" aria-hidden="true">{{ initials }}</div>
+      <div class="head-text">
+        <h3>{{ project.name }}</h3>
+        <p class="subtitle">{{ project.tags.join(' · ') }}</p>
+      </div>
     </div>
-    <p>{{ project.description }}</p>
+
+    <p class="desc">{{ project.description }}</p>
+
     <div class="card-footer">
       <div class="links">
-        <a :href="linkHref" target="_blank" rel="noopener noreferrer" class="project-link" @click.stop>
+        <a :href="linkHref" target="_blank" rel="noopener noreferrer" class="capsule" @click.stop>
           <i :class="linkIconClass"></i> {{ linkLabel }}
         </a>
-        <a v-if="download" :href="download.href" target="_blank" rel="noopener noreferrer" class="project-link" @click.stop>
+        <a v-if="download" :href="download.href" target="_blank" rel="noopener noreferrer" class="capsule" @click.stop>
           <i :class="download.iconClass"></i> {{ download.label }}
         </a>
       </div>
@@ -32,8 +37,9 @@
 </template>
 
 <script setup>
-import { ref } from 'vue'
+import { ref, computed } from 'vue'
 import { useProjectLink } from './useProjectLink.js'
+import { projectInitials, projectIconStyle } from './projectIcon.js'
 
 const props = defineProps({
   project: Object,
@@ -44,6 +50,8 @@ const emit = defineEmits(['select'])
 
 const cardRef = ref(null)
 const { linkHref, linkLabel, linkIconClass, download } = useProjectLink(() => props.project)
+const initials = computed(() => projectInitials(props.project))
+const iconStyle = computed(() => projectIconStyle(props.project))
 
 function select() {
   emit('select', props.project, cardRef.value)
@@ -54,67 +62,75 @@ defineExpose({ el: cardRef })
 
 <style scoped>
 .project-card {
-  background: #1a1a1a;
-  border: 1px solid #2a2a2a;
-  border-radius: 10px;
-  padding: 18px;
   display: flex;
   flex-direction: column;
-  gap: 10px;
-  transition: border-color 0.15s;
-  width: 100%;
-  min-height: 240px;
-  box-sizing: border-box;
+  gap: 14px;
+  min-height: 250px;
+  padding: 20px;
+  border-radius: 24px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.06);
   cursor: pointer;
+  transition: transform 0.35s var(--ease-spring), background-color 0.2s ease;
 }
 
-.project-card:hover { border-color: #444; }
-
-.project-card:focus-visible {
-  outline: 2px solid #fff;
-  outline-offset: 2px;
+.project-card:hover {
+  background: rgba(255, 255, 255, 0.09);
+  transform: translateY(-3px);
 }
 
-.project-card.is-hidden { visibility: hidden; }
+.project-card:active {
+  transform: scale(0.98);
+}
+
+.project-card.is-hidden {
+  visibility: hidden;
+}
+
+.card-head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+}
+
+.head-text {
+  min-width: 0;
+}
 
 h3 {
-  font-size: 20px;
-  font-weight: 500;
-  color: #fff;
   margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--label);
 }
 
-.tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-}
-
-.tag {
-  font-size: 13px;
-  background: #2a2a2a;
-  color: #888;
-  padding: 4px 9px;
-  border-radius: 999px;
-  border: 1px solid #333;
-}
-
-p {
-  font-size: 16px;
-  color: #888;
-  line-height: 1.6;
-  margin: 0;
-  flex: 1;
+.subtitle {
+  margin: 3px 0 0;
+  font-size: 0.85rem;
+  color: var(--label-2);
   overflow: hidden;
-  line-clamp: 4;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.desc {
+  margin: 0 0 auto;
+  font-size: 0.95rem;
+  line-height: 1.55;
+  color: var(--label-2);
+  overflow: hidden;
   display: -webkit-box;
+  line-clamp: 4;
   -webkit-line-clamp: 4;
   -webkit-box-orient: vertical;
 }
 
 .card-footer {
   display: flex;
-  align-items: center;
+  align-items: flex-end;
   justify-content: space-between;
   gap: 12px;
 }
@@ -122,27 +138,14 @@ p {
 .links {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px 14px;
+  gap: 8px;
 }
-
-.project-link {
-  display: inline-flex;
-  align-items: center;
-  align-self: flex-start;
-  gap: 6px;
-  font-size: 14px;
-  color: #666;
-  text-decoration: none;
-  transition: color 0.15s;
-}
-
-.project-link:hover { color: #fff; }
 
 .media-count {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  font-size: 14px;
-  color: #666;
+  font-size: 0.85rem;
+  color: var(--label-3);
 }
 </style>
