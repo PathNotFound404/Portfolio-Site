@@ -53,6 +53,15 @@
 
 const projects = [
   {
+    id: 8,
+    name: 'Monnig Meteorite Gallery App',
+    tags: ['Flutter', 'Dart', 'Android', 'iOS', 'Text-to-Speech', 'Accessibility'],
+    description: 'A Flutter app for Android and iOS, built as a team course project, that guides visitors through TCU\'s Monnig Meteorite Gallery. It has a map of the gallery\'s rooms and sections, a self-guided tour that walks through the sections in order, and a searchable collection of 3,000+ meteorites. You can filter by year of find, show only what is on display, view photos, and save favorites. Content can be read aloud in English or Spanish, with play, pause, adjustable speed, and handling for interruptions such as phone calls. A first-launch survey sets language and visual preferences. All content is bundled with the app, so it works fully offline and nothing leaves the device.',
+    github: 'https://github.com/PathNotFound404/cosc-40943-team-06-Monnig-Gallery',
+    preferredLink: 'github',
+    download: { url: 'https://github.com/PathNotFound404/cosc-40943-team-06-Monnig-Gallery/releases/latest' }
+  },
+  {
     id: 1,
     name: 'CUDA Image Processor',
     tags: ['Cuda', 'C', `Parallel Programming`, 'Image Processing'],
